@@ -1,42 +1,35 @@
-# flashcard_saas
+# Flashcard SaaS
 
-AI-powered flashcard generation and study app built with Next.js.
+This Next.js app turns lines of notes into private study collections. Write one term and definition per line, separated by a colon. Preview up to 20 cards, name the collection, then use Library to review. Click a card or press Enter or Space to flip it. Saving is immutable. Editing, deleting, renaming and subscriptions are unavailable.
 
-## Local setup
+## Sign-in and storage
 
-Install dependencies and start the development server:
+Clerk provides registration, sign-in, session persistence, recovery where enabled and logout. The proxy protects study routes and APIs. API handlers independently verify the Clerk principal and active session. An account header detects stale tabs and cannot select another user. Requests without configuration fail closed.
 
-```bash
-npm ci
-npm run dev
+The browser never connects directly to Firestore. The server exchanges Vercel OIDC for a short-lived Google token restricted to the production deployment of flashcard-saas in azlaan20s-projects. The FlashcardDecks custom role grants datastore.entities.get, list and create only. Client security rules deny all paths. The IAM identity can read the entire database so the server is the authorization boundary.
+
+New documents are studyAccounts/{SHA256(Clerk user ID)}/decks/{SHA256(normalized lower-case name)}. Each create stores a title, count and validated JSON payload in one atomic create-only operation. Duplicate names return 409. The library retrieves metadata in pages of 40. Reopen or focus the library to refresh it. If a save times out, check Library before retrying.
+
+Legacy users/{Clerk ID} metadata and named subcollections are untouched and unavailable in the new library. Do not copy data until the original Clerk tenant and exact owner have been established. Before any future migration make a restricted snapshot, validate all cards, record source versions and destination IDs, use create-only writes with migration receipts and test rollback against unchanged copies. Do not match by display name or email alone. No migration runs at deploy time.
+
+## Setup
+
+Use Node 24.12+ on 24.x, npm and Java 25. Run `npm ci`. Copy .env.example to .env.local and configure the existing Clerk instance with NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY. Set trusted domains and callback URLs in Clerk. Run `npm run dev`. Local and preview instances have no production data permissions. The isolated test harness below uses a local Firestore emulator with no cloud credentials.
+
+Manual cards do not require AI. OpenAI generation requires explicit authorization for expenditure, OPENAI_API_KEY and FLASH_AI_ENABLED=true. Leave it disabled otherwise. The server accepts 10–8000 characters, uses the Responses API and validates eight distinct cards. Each account has five attempts per UTC day. Slots are reserved before the upstream call and failed attempts count. No subscription or Stripe secret is required.
+
+## Verification
+
+Run `npm run lint`, `npm test`, `npm audit`, `npm run build` and `npx playwright install chromium`. Then run
+
+```sh
+npx -y firebase-tools@16.0.0 emulators:exec --project demo-flash --only firestore "npm run integration"
 ```
 
-Open http://localhost:3000 in your browser.
+This uses ports 8181 and 3125. The ignored sandbox copy replaces identity and AI with fixtures for Playwright. The emulator tests use isolated synthetic users. Never publish sandbox. CI also runs CodeQL, dependency review on pull requests and the production build. The codebase is JavaScript and uses Oxlint and Zod runtime validation.
 
-## Required environment variables
+## Release and rollback
 
-Copy `.env.example` to `.env.local` for local development and add the corresponding secrets through your deployment provider for hosted environments.
+Use the existing flashcard-saas Vercel project, Node 24 and the Next.js preset. Preview the branch, check CI and verify Clerk registration, account recovery and routing. Do not grant previews database access. Publish from main after checks pass. Deploy Firestore rules separately using `npx -y firebase-tools@16.0.0 deploy --project flashcardsaas-32e34 --only firestore:rules`. Check the live domain with two disposable accounts, session restoration and matching collection names. Do not test paid features without approval.
 
-Required variables:
-
-```text
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
-CLERK_SECRET_KEY
-OPENAI_API_KEY
-NEXT_PUBLIC_STRIPE_PUBLIC_KEY
-STRIPE_SECRET_KEY
-```
-
-Never commit real API keys or secret values to GitHub.
-
-### Vercel
-
-In Vercel, add the variables under:
-
-`Project → Settings → Environment Variables`
-
-Enable the appropriate values for Production and Preview, then redeploy. Without the Clerk variables, authentication cannot initialize. Without the OpenAI or Stripe variables, their respective application features will not function.
-
-## Deployment
-
-The project is deployed with Vercel and uses the Next.js App Router. GitHub Actions runs `npm ci` and `npm run build` on pull requests before changes are merged.
+Missing Clerk keys require an environment update and rebuild. For storage errors verify project and team IDs, the production OIDC issuer, the flashcard-vercel pool, flashcard provider and IAM binding. For a rollback promote the last verified compatible Vercel deployment or revert the merge on a branch. Keep rules closed. Do not restore expired permissive rules or old checkout code. The earlier unavailable build is not a functional fallback.
