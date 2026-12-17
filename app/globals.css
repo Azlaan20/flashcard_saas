@@ -1,80 +1,183 @@
-/* globals.css */
 * {
   box-sizing: border-box;
-  padding: 0;
-  margin: 0;
 }
-
 body {
-  font-family: 'Roboto', sans-serif;
-  background-color: #f5f5f5; /* Light gray background */
-  color: #333; /* Dark gray text */
-  transition: background-color 0.3s ease;
+  margin: 0;
+  color: #12294b;
+  background: #f3f7ff;
+  font:
+    17px/1.55 system-ui,
+    sans-serif;
 }
-
-a {
-  color: #1976d2; /* Primary color */
+header,
+nav,
+.row,
+form {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+header {
+  background: #1158be;
+  color: white;
+  justify-content: space-between;
+  padding: 18px max(5vw, 20px);
+  font-weight: 700;
+}
+header a {
+  color: white;
   text-decoration: none;
-  transition: color 0.3s ease;
 }
-
-a:hover {
-  color: #115293; /* Darker shade of primary color */
+header button {
+  border: 1px solid #fff9;
 }
-
-/* AppBar styles */
-.MuiAppBar-root {
-  color: rgb(15, 198, 250);
-  background-color: #ffffff; /* White background for AppBar */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+main {
+  width: min(1080px, 91vw);
+  margin: 7vh auto;
 }
-
-.MuiTypography-root {
-  transition: color 0.3s ease;
+a,
+small,
+span {
+  color: #1454ad;
 }
-
-.MuiTypography-root:hover {
-  color: #1976d2;
+small {
+  font-weight: 750;
+  letter-spacing: 0.09em;
 }
-
-.MuiTypography-h6 {
-  font-weight: bold;
+h1,
+h2 {
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-size: clamp(34px, 5vw, 58px);
+  margin: 16px 0 24px;
+  overflow-wrap: anywhere;
 }
-
-.MuiButton-root {
-  transition: background-color 0.3s ease, transform 0.2s ease;
+h2 {
+  font-size: 34px;
 }
-
-.MuiButton-root:hover {
-  transform: scale(1.05);
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 7vw;
+  align-items: center;
+  margin-top: 14vh;
 }
-
-/* Button styles */
-.MuiButton-containedPrimary {
-  background-color: #1976d2; /* Primary color */
-  color: #ffffff;
-  border-radius: 8px;
+aside,
+.card,
+main:not(.hero) section {
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid #d3e2fa;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 10px 38px #123b7910;
 }
-
-.MuiButton-containedPrimary:hover {
-  background-color: #115293; /* Darker shade of primary color */
+aside {
+  border-top: 7px solid #286ddb;
+  box-shadow:
+    8px 10px #dceaff,
+    15px 19px #e6efff;
 }
-
-/* Card styles */
-.MuiCard-root {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 12px;
-  overflow: hidden;
+button,
+.action,
+input,
+textarea {
+  font: inherit;
+  border-radius: 10px;
+  padding: 12px 19px;
 }
-
-.MuiCardContent-root {
-  padding: 16px;
+button,
+.action {
+  background: #1057bd;
+  color: white;
+  font-weight: 650;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
 }
-
-.MuiCardActionArea-root {
-  transition: transform 0.3s ease;
+button:hover,
+.action:hover {
+  background: #093d8c;
+  color: white;
 }
-
-.MuiCardActionArea-root:hover {
-  transform: scale(1.02);
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid #91a8ca;
+  color: #162d50;
+}
+textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+label {
+  font-weight: 600;
+  flex: 1;
+  min-width: min(100%, 240px);
+}
+form {
+  margin-top: 24px;
+  align-items: end;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(275px, 100%), 1fr));
+  gap: 18px;
+  margin: 26px 0;
+}
+.card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-direction: column;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: #102852;
+  min-height: 195px;
+  text-decoration: none;
+}
+.card strong {
+  font-size: 22px;
+  max-width: 100%;
+}
+.card:hover,
+.card[aria-pressed="true"] {
+  background: #e2eeff;
+  color: #113c85;
+  border-color: #629bef;
+}
+[role="alert"] {
+  color: #a62330;
+}
+p {
+  color: #485f80;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #ff971b;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    margin-top: 6vh;
+  }
+  nav {
+    gap: 12px;
+  }
+  header {
+    font-size: 15px;
+  }
+  main {
+    margin-top: 36px;
+  }
 }
