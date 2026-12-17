@@ -49,3 +49,29 @@ test("private study flow with fixture sessions", async ({ page, request }) => {
   expect((await request.get("/api/decks")).status()).toBe(401);
   expect((await request.post("/api/checkout_session")).status()).toBe(404);
 });
+test("device AI previews cards without a cloud generation request", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "LanguageModel", {
+      value: {
+        availability: async () => "available",
+        create: async () => ({
+          destroy() {},
+          prompt: async () =>
+            JSON.stringify([{ front: "A planet?", back: "Earth" }]),
+        }),
+      },
+    }),
+  );
+  const calls = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/api/generate")) calls.push(r.url());
+  });
+  await page.goto("/login");
+  await page.getByText("alice").click();
+  await page.getByLabel("Study notes").fill("Earth is a planet.");
+  await page.getByRole("button", { name: "Generate with device AI" }).click();
+  await expect(page.getByText("A planet?")).toBeVisible();
+  expect(calls).toEqual([]);
+});

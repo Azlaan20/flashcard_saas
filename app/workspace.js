@@ -1,4 +1,7 @@
 "use client";
+import { useDevice } from "./device.js";
+import { draftCards } from "../lib/local.mjs";
+
 import { useAuth, SignOutButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -43,6 +46,7 @@ function Library({ uid, mode, id, ai }) {
     [err, error] = useState(""),
     [busy, wait] = useState(mode !== "create"),
     [saved, save] = useState("");
+  const device = useDevice();
   const lock = useRef(false);
   const call = useCallback(
     async (path, data, signal) => {
@@ -209,9 +213,37 @@ function Library({ uid, mode, id, ai }) {
                   Generate 8 with OpenAI
                 </button>
               ) : (
-                <span>AI generation unavailable</span>
+                <small>Manual preview always available</small>
               )}
             </div>
+            <div className="row">
+              {device.supported && (
+                <button
+                  disabled={busy || text.trim().length < 10}
+                  onClick={() =>
+                    run(async () => {
+                      const draft = await device.start((session, signal) =>
+                        draftCards(session, signal, text),
+                      );
+                      preview(draft);
+                      save("");
+                    })
+                  }
+                >
+                  {device.ready
+                    ? "Generate with device AI"
+                    : "Download and generate with AI"}
+                </button>
+              )}
+              {device.progress && <button onClick={device.cancel}>Stop</button>}
+              <small role="status">{device.progress || device.hint}</small>
+            </div>
+            {device.supported && (
+              <p>
+                For AI, paste a paragraph of English notes. Check both sides
+                before saving. Only saved cards go to your library.
+              </p>
+            )}
             {cards.length > 0 && (
               <form
                 onSubmit={(e) => {
