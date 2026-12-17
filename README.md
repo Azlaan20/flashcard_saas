@@ -1,5 +1,7 @@
 # Flashcard SaaS
 
+[Free portfolio demo](https://flashcard-saas-alpha-one.vercel.app) uses Clerk development authentication on the Vercel production target. Use disposable test data only. Development verification and session behavior are unsuitable for confidential content. The demo uses manual generation with no paid AI or payments. Only the production target has Firestore access. Preview tests cover Clerk and local card previews, while persistence tests run against the emulator and the deployed demo.
+
 This Next.js app turns lines of notes into private study collections. Write one term and definition per line, separated by a colon. Preview up to 20 cards, name the collection, then use Library to review. Click a card or press Enter or Space to flip it. Saving is immutable. Editing, deleting, renaming and subscriptions are unavailable.
 
 ## Sign-in and storage

@@ -2,7 +2,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 export const metadata = {
   title: "Flashcard SaaS",
-  description: "Build and study private flashcard collections.",
+  description: "Practice with sample notes in a free flashcard demo.",
 };
 export default function Layout({ children }) {
   const ok =

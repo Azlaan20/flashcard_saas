@@ -11,10 +11,10 @@ export default function Home() {
       </header>
       <main className="hero">
         <section>
-          <small>PERSONAL STUDY LIBRARY</small>
+          <small>FREE PORTFOLIO DEMO</small>
           <h1>Turn your notes into flashcards.</h1>
           <p>
-            Pair each term with a definition. Preview your cards, save a private
+            Pair each term with a definition. Preview your cards, save a test
             collection and flip through it at your own pace.
           </p>
           {ok ? (
@@ -27,7 +27,7 @@ export default function Home() {
           ) : (
             <p role="status">Account access is temporarily unavailable.</p>
           )}
-          <p>Free study tools · Subscriptions unavailable</p>
+          <p>Development authentication · Use sample notes only. Saved cards cannot be edited or deleted.</p>
         </section>
         <aside>
           <small>EXAMPLE · BIOLOGY</small>
