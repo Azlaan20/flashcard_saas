@@ -29,4 +29,4 @@ export default function proxy(req, event) {
     );
   return NextResponse.next();
 }
-export const config = { matcher: ["/((?!_next|favicon.ico).*)", "/api/(.*)"] };
+export const config = { matcher: ["/__clerk/:path*", "/((?!_next|favicon.ico).*)", "/api/(.*)"] };

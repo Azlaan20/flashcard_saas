@@ -1,3 +1,4 @@
+import { authLabel } from "../lib/auth-label.mjs";
 import Link from "next/link";
 export default function Home() {
   const ok =
@@ -29,7 +30,7 @@ export default function Home() {
             <p role="status">Account access is temporarily unavailable.</p>
           )}
           <p>
-            Development authentication · Use sample notes only. Saved cards
+            {authLabel(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)} ·  Use sample notes only. Saved cards
             cannot be edited or deleted.
           </p>
         </section>
