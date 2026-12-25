@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^7.15.1",
-    "@vercel/oidc": "^6.0.3",
+    "@vercel/oidc": "^6.0.7",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
