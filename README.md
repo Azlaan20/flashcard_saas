@@ -4,6 +4,10 @@
 
 This Next.js app turns lines of notes into private study collections. Write one term and definition per line, separated by a colon. Preview up to 20 cards, name the collection, then use Library to review. Click a card or press Enter or Space to flip it. Saving is immutable. Editing, deleting, renaming and subscriptions are unavailable.
 
+![Start page with an example card about osmosis](docs/start.webp)
+
+*Start page of the public demo.*
+
 ## Sign-in and storage
 
 The production hostname uses the Clerk SDK proxy at /__clerk with a matching production key pair. Keep preview credentials scoped to development. Changing instances creates distinct identities. Existing development accounts and decks stay separate until both identities are verified. Never link libraries by email alone. Roll back to the prior Vercel deployment if sign-in or storage fails, then restore matching environment settings before rebuilding.
@@ -37,3 +41,7 @@ This uses ports 8181 and 3125. The ignored sandbox copy replaces identity and AI
 Use the existing flashcard-saas Vercel project, Node 24 and the Next.js preset. Preview the branch, check CI and verify Clerk registration, account recovery and routing. Do not grant previews database access. Publish from main after checks pass. Deploy Firestore rules separately using `npx -y firebase-tools@16.0.0 deploy --project flashcardsaas-32e34 --only firestore:rules`. Check the live domain with two disposable accounts, session restoration and matching collection names. Do not test paid features without approval.
 
 Missing Clerk keys require an environment update and rebuild. For storage errors verify project and team IDs, the production OIDC issuer, the flashcard-vercel pool, flashcard provider and IAM binding. For a rollback promote the last verified compatible Vercel deployment or revert the merge on a branch. Keep rules closed. Do not restore expired permissive rules or old checkout code. The earlier unavailable build is not a functional fallback.
+
+## Licence
+
+No licence has been chosen. Please ask before reusing the code.
