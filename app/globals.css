@@ -41,6 +41,9 @@ small,
 span {
   color: #1454ad;
 }
+button:not(.card) span {
+  color: inherit;
+}
 small {
   font-weight: 750;
   letter-spacing: 0.09em;
