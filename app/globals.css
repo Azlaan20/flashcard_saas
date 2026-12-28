@@ -41,7 +41,7 @@ small,
 span {
   color: #1454ad;
 }
-button span {
+button:not(.card) span {
   color: inherit;
 }
 small {
